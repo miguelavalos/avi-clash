@@ -298,6 +298,11 @@ function HomeView({ controller }: { controller: ReturnType<typeof useAviClash> }
     <View style={styles.section}>
       <AviHost mood="neutral" line="Avi presenta nueve rondas rapidas. En esta build juegas como invitado." />
       <View style={styles.card}>
+        <View style={styles.homeIntro}>
+          <Text style={styles.homeKicker} selectable>Sin registro · entras y juegas</Text>
+          <Text style={styles.homeTitle} selectable>Salta dentro.</Text>
+          <Text style={styles.homeDescription} selectable>Reacciona, recuerda y afina el pulso en nueve micro-retos rápidos.</Text>
+        </View>
         <View style={styles.cardHeaderRow}>
           <Text style={styles.cardTitle} selectable>Jugador</Text>
           <StatusPill label="Invitado local" />
@@ -326,6 +331,7 @@ export default function AviClashScreen() {
   const controller = useAviClash(identity);
   const { width } = useWindowDimensions();
   const isWide = width >= 900;
+  const [showDebug, setShowDebug] = useState(false);
   const match = controller.match;
   const content = useMemo(() => {
     if (match?.phase === "final") {
@@ -346,13 +352,16 @@ export default function AviClashScreen() {
   return (
     <ScrollView contentInsetAdjustmentBehavior="automatic" style={styles.root} contentContainerStyle={styles.content}>
       <StatusBar style="dark" />
-      <View style={[styles.shell, isWide && styles.shellWide]}>
+      <View style={[styles.shell, isWide && showDebug && styles.shellWide]}>
         <View style={styles.mainColumn}>
           <BrandHeader />
           {controller.errorMessage ? <Text style={styles.error} selectable>{controller.errorMessage}</Text> : null}
           {content}
+          <Pressable accessibilityRole="button" onPress={() => setShowDebug((value) => !value)} style={styles.debugToggle}>
+            <Text style={styles.debugToggleText}>{showDebug ? "Ocultar datos de prueba" : "Ver datos de prueba"}</Text>
+          </Pressable>
         </View>
-        <View style={styles.debugColumn}>
+        {showDebug ? <View style={styles.debugColumn}>
           <DebugPanel
             transport={controller.transport}
             guestPlayerId={controller.guestPlayerId}
@@ -361,7 +370,7 @@ export default function AviClashScreen() {
             match={controller.match}
             now={controller.now}
           />
-        </View>
+        </View> : null}
       </View>
     </ScrollView>
   );
@@ -373,12 +382,13 @@ const styles = StyleSheet.create({
     backgroundColor: colors.paper
   },
   content: {
-    padding: 18,
-    paddingBottom: 36
+    paddingHorizontal: 18,
+    paddingTop: 12,
+    paddingBottom: 42
   },
   shell: {
     width: "100%",
-    maxWidth: 1120,
+    maxWidth: 1040,
     alignSelf: "center",
     gap: 18
   },
@@ -388,7 +398,7 @@ const styles = StyleSheet.create({
   },
   mainColumn: {
     flex: 1,
-    gap: 18
+    gap: 20
   },
   debugColumn: {
     width: "100%",
@@ -397,25 +407,25 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 14,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.line,
-    paddingBottom: 16
+    gap: 16,
+    borderBottomWidth: 2,
+    borderBottomColor: colors.ink,
+    paddingVertical: 14
   },
   avMark: {
-    width: 58,
-    height: 58,
-    borderRadius: 8,
+    width: 62,
+    height: 62,
+    borderRadius: 31,
     borderCurve: "continuous",
-    backgroundColor: colors.green,
-    borderWidth: 1,
-    borderColor: colors.line,
+    backgroundColor: colors.ink,
+    borderWidth: 5,
+    borderColor: colors.green,
     alignItems: "center",
     justifyContent: "center"
   },
   avMarkText: {
-    color: colors.ink,
-    fontSize: 18,
+    color: colors.white,
+    fontSize: 17,
     lineHeight: 22,
     fontWeight: "900"
   },
@@ -428,31 +438,65 @@ const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 16,
     fontWeight: "900",
-    textTransform: "uppercase"
+    textTransform: "uppercase",
+    letterSpacing: 1.5
   },
   brand: {
     color: colors.ink,
-    fontSize: 36,
-    lineHeight: 42,
-    fontWeight: "900"
+    fontSize: 42,
+    lineHeight: 44,
+    fontWeight: "900",
+    letterSpacing: -2
   },
   subhead: {
     color: colors.muted,
     fontSize: 16,
     lineHeight: 22,
-    fontWeight: "700"
+    fontWeight: "700",
+    textTransform: "uppercase",
+    letterSpacing: 0.5
   },
   section: {
     gap: 16
   },
   card: {
-    borderRadius: 8,
+    borderRadius: 12,
     borderCurve: "continuous",
     borderWidth: 1,
-    borderColor: colors.line,
+    borderColor: colors.ink,
     backgroundColor: colors.white,
-    padding: 16,
-    gap: 14
+    padding: 20,
+    gap: 16
+  },
+  homeIntro: {
+    minHeight: 150,
+    justifyContent: "center",
+    borderBottomWidth: 1,
+    borderBottomColor: colors.line,
+    paddingBottom: 20,
+    gap: 6
+  },
+  homeKicker: {
+    color: colors.greenDark,
+    fontSize: 12,
+    lineHeight: 16,
+    fontWeight: "900",
+    textTransform: "uppercase",
+    letterSpacing: 1.1
+  },
+  homeTitle: {
+    color: colors.ink,
+    fontSize: 48,
+    lineHeight: 50,
+    fontWeight: "900",
+    letterSpacing: -2
+  },
+  homeDescription: {
+    color: colors.muted,
+    fontSize: 16,
+    lineHeight: 23,
+    fontWeight: "700",
+    maxWidth: 560
   },
   cardHeaderRow: {
     flexDirection: "row",
@@ -463,8 +507,8 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     color: colors.ink,
-    fontSize: 20,
-    lineHeight: 25,
+    fontSize: 24,
+    lineHeight: 29,
     fontWeight: "900"
   },
   statusPill: {
@@ -472,7 +516,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
-    borderRadius: 8,
+    borderRadius: 999,
     borderCurve: "continuous",
     borderWidth: 1,
     borderColor: colors.line,
@@ -495,16 +539,16 @@ const styles = StyleSheet.create({
     flexShrink: 1
   },
   input: {
-    minHeight: 48,
-    borderRadius: 8,
+    minHeight: 54,
+    borderRadius: 6,
     borderCurve: "continuous",
     borderWidth: 1,
-    borderColor: colors.line,
+    borderColor: colors.ink,
     paddingHorizontal: 14,
     color: colors.ink,
     fontSize: 16,
     fontWeight: "700",
-    backgroundColor: colors.paper
+    backgroundColor: colors.white
   },
   meta: {
     color: colors.muted,
@@ -514,21 +558,22 @@ const styles = StyleSheet.create({
   },
   rowActions: {
     flexDirection: "row",
-    gap: 10,
+    gap: 12,
     flexWrap: "wrap"
   },
   button: {
-    minHeight: 44,
-    minWidth: 104,
+    minHeight: 54,
+    minWidth: 140,
+    flexGrow: 1,
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: 8,
+    borderRadius: 6,
     borderCurve: "continuous",
     borderWidth: 1,
-    paddingHorizontal: 18
+    paddingHorizontal: 20
   },
   buttonText: {
-    fontSize: 15,
+    fontSize: 16,
     lineHeight: 18,
     fontWeight: "900"
   },
@@ -553,7 +598,10 @@ const styles = StyleSheet.create({
     gap: 14
   },
   roundCounter: {
-    color: colors.greenDark,
+    color: colors.ink,
+    backgroundColor: colors.green,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
     fontSize: 16,
     fontWeight: "900",
     fontVariant: ["tabular-nums"]
@@ -567,17 +615,17 @@ const styles = StyleSheet.create({
     gap: 12,
     borderBottomWidth: 1,
     borderBottomColor: colors.line,
-    paddingBottom: 8
+    paddingVertical: 10
   },
   scoreName: {
     flex: 1,
     color: colors.ink,
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: "800"
   },
   scoreValue: {
     color: colors.ink,
-    fontSize: 14,
+    fontSize: 24,
     fontWeight: "900",
     fontVariant: ["tabular-nums"]
   },
@@ -588,8 +636,8 @@ const styles = StyleSheet.create({
   },
   countdownText: {
     color: colors.ink,
-    fontSize: 76,
-    lineHeight: 82,
+    fontSize: 96,
+    lineHeight: 102,
     fontWeight: "900",
     fontVariant: ["tabular-nums"]
   },
@@ -598,17 +646,20 @@ const styles = StyleSheet.create({
     alignItems: "stretch"
   },
   signalLamp: {
-    minHeight: 150,
-    borderRadius: 8,
+    width: 230,
+    height: 230,
+    alignSelf: "center",
+    minHeight: 230,
+    borderRadius: 115,
     borderCurve: "continuous",
-    borderWidth: 2,
-    borderColor: colors.line,
+    borderWidth: 12,
+    borderColor: colors.ink,
     alignItems: "center",
     justifyContent: "center"
   },
   signalText: {
-    fontSize: 36,
-    lineHeight: 42,
+    fontSize: 42,
+    lineHeight: 48,
     fontWeight: "900"
   },
   targetText: {
@@ -620,8 +671,8 @@ const styles = StyleSheet.create({
     fontVariant: ["tabular-nums"]
   },
   meterTrack: {
-    height: 28,
-    borderRadius: 8,
+    height: 40,
+    borderRadius: 5,
     borderCurve: "continuous",
     borderWidth: 1,
     borderColor: colors.line,
@@ -638,9 +689,9 @@ const styles = StyleSheet.create({
     gap: 10
   },
   sequenceDot: {
-    width: 54,
-    height: 54,
-    borderRadius: 8,
+    width: 64,
+    height: 64,
+    borderRadius: 32,
     borderCurve: "continuous",
     borderWidth: 2,
     borderColor: colors.line,
@@ -659,8 +710,8 @@ const styles = StyleSheet.create({
   },
   colorButton: {
     minWidth: 92,
-    minHeight: 44,
-    borderRadius: 8,
+    minHeight: 54,
+    borderRadius: 6,
     borderCurve: "continuous",
     borderWidth: 2,
     borderColor: colors.line,
@@ -675,8 +726,8 @@ const styles = StyleSheet.create({
   },
   resultWinner: {
     color: colors.ink,
-    fontSize: 30,
-    lineHeight: 36,
+    fontSize: 46,
+    lineHeight: 52,
     fontWeight: "900"
   },
   finalRow: {
@@ -708,6 +759,18 @@ const styles = StyleSheet.create({
   error: {
     color: colors.red,
     fontSize: 13,
+    fontWeight: "800"
+  },
+  debugToggle: {
+    minHeight: 44,
+    alignSelf: "flex-start",
+    justifyContent: "center",
+    borderBottomWidth: 1,
+    borderBottomColor: colors.muted
+  },
+  debugToggleText: {
+    color: colors.muted,
+    fontSize: 12,
     fontWeight: "800"
   }
 });

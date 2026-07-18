@@ -56,23 +56,29 @@ const styles = StyleSheet.create({
   wrap: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 14
+    gap: 0,
+    borderWidth: 1,
+    borderColor: colors.ink,
+    borderRadius: 8,
+    overflow: "hidden",
+    backgroundColor: colors.white
   },
   avi: {
-    width: 84,
-    minHeight: 84,
+    width: 92,
+    minHeight: 94,
     alignItems: "center",
     justifyContent: "center",
-    gap: 6
+    gap: 5,
+    backgroundColor: colors.ink
   },
   avatarFrame: {
-    width: 62,
-    height: 62,
-    borderRadius: 8,
+    width: 54,
+    height: 54,
+    borderRadius: 4,
     borderCurve: "continuous",
-    backgroundColor: colors.paperDeep,
-    borderWidth: 1,
-    borderColor: colors.line,
+    backgroundColor: colors.white,
+    borderWidth: 3,
+    borderColor: colors.green,
     alignItems: "center",
     justifyContent: "center",
     position: "relative"
@@ -80,7 +86,7 @@ const styles = StyleSheet.create({
   avatarName: {
     color: colors.ink,
     fontWeight: "900",
-    fontSize: 18,
+    fontSize: 21,
     lineHeight: 22
   },
   statusDot: {
@@ -91,10 +97,10 @@ const styles = StyleSheet.create({
     height: 14,
     borderRadius: 7,
     borderWidth: 2,
-    borderColor: colors.white
+    borderColor: colors.ink
   },
   avatarMode: {
-    color: colors.muted,
+    color: colors.green,
     fontWeight: "800",
     fontSize: 11,
     lineHeight: 14,
@@ -102,17 +108,17 @@ const styles = StyleSheet.create({
   },
   bubble: {
     flex: 1,
-    borderWidth: 1,
-    borderColor: colors.line,
-    borderRadius: 8,
-    borderCurve: "continuous",
-    padding: 12,
+    minHeight: 94,
+    justifyContent: "center",
+    borderWidth: 0,
+    paddingHorizontal: 18,
+    paddingVertical: 14,
     backgroundColor: colors.white
   },
   bubbleText: {
     color: colors.ink,
-    fontSize: 15,
-    lineHeight: 20,
-    fontWeight: "700"
+    fontSize: 16,
+    lineHeight: 22,
+    fontWeight: "800"
   }
 });

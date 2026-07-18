@@ -7,18 +7,18 @@ export const aviClashBrand = {
 } as const;
 
 export const colors = {
-  paper: "#F7F9F8",
-  paperDeep: "#EEF2EF",
+  paper: "#F3EFE4",
+  paperDeep: "#E9E4D7",
   ink: "#3A3A36",
-  graphite: "#3A3A36",
-  muted: "#5F6862",
+  graphite: "#2E302C",
+  muted: "#62645D",
   line: "#C8D1CB",
   green: "#6DBE45",
-  greenDark: "#4B9232",
-  red: "#D62938",
-  signal: "#4F6F63",
-  amber: "#B8752D",
-  white: "#FFFFFF"
+  greenDark: "#527D13",
+  red: "#E33B2E",
+  signal: "#394B3D",
+  amber: "#E6A51B",
+  white: "#FFFDF7"
 };
 
 export const radius = {
